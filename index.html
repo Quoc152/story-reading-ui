@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thư Viện Truyện - Khám Phá Thế Giới Văn Chương</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            /* <CHANGE> Updated to more vibrant color palette */
+            --color-primary: #ff6b6b;
+            --color-secondary: #4ecdc4;
+            --color-accent: #ffe66d;
+            --color-purple: #a8dadc;
+            --color-dark: #1a1a2e;
+            --color-background: #f8f9fa;
+            --color-card: #ffffff;
+            --color-text: #2d3436;
+            --color-text-light: #636e72;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background-color: var(--color-background);
+            color: var(--color-text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* <CHANGE> Added animated background pattern */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(255, 107, 107, 0.05) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(78, 205, 196, 0.05) 0%, transparent 50%),
+                radial-gradient(circle at 40% 20%, rgba(255, 230, 109, 0.05) 0%, transparent 50%);
+            z-index: -1;
+            animation: backgroundShift 20s ease infinite;
+        }
+
+        @keyframes backgroundShift {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        /* Navigation */
+        nav {
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1.5rem 2rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            /* <CHANGE> Added gradient text effect */
+            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-decoration: none;
+            font-family: Georgia, serif;
+            transition: transform 0.3s;
+        }
+
+        .logo:hover {
+            transform: scale(1.05);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--color-text);
+            font-weight: 500;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        /* <CHANGE> Added animated underline effect */
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--color-primary), var(--color-secondary));
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-cta {
+            /* <CHANGE> Enhanced button with gradient */
+            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(255, 107, 107, 0.3);
+        }
+
+        .nav-cta:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 25px rgba(255, 107, 107, 0.4);
+        }
+
+        /* Hero Section */
+        .hero {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 8rem 2rem;
+            text-align: center;
+            position: relative;
+        }
+
+        /* <CHANGE> Added decorative floating elements */
+        .hero::before,
+        .hero::after {
+            content: '';
+            position: absolute;
+            border-radius: 50%;
+            z-index: -1;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .hero::before {
+            width: 300px;
+            height: 300px;
+            background: linear-gradient(135deg, rgba(255, 107, 107, 0.1), rgba(78, 205, 196, 0.1));
+            top: 10%;
+            left: 5%;
+            animation-delay: 0s;
+        }
+
+        .hero::after {
+            width: 200px;
+            height: 200px;
+            background: linear-gradient(135deg, rgba(255, 230, 109, 0.1), rgba(168, 218, 220, 0.1));
+            bottom: 20%;
+            right: 10%;
+            animation-delay: 3s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(5deg); }
+        }
+
+        .hero h1 {
+            font-family: Georgia, serif;
+            font-size: 5rem;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+            /* <CHANGE> Added vibrant gradient text */
+            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 50%, var(--color-purple) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradientShift 5s ease infinite;
+            background-size: 200% 200%;
+        }
+
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .hero p {
+            font-size: 1.35rem;
+            color: var(--color-text-light);
+            max-width: 700px;
+            margin: 0 auto 3rem;
+            line-height: 1.8;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            /* <CHANGE> Enhanced with vibrant gradient and animation */
+            background: linear-gradient(135deg, var(--color-primary) 0%, #ff8787 100%);
+            color: white;
+            padding: 1.2rem 3rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+            display: inline-block;
+            box-shadow: 0 8px 25px rgba(255, 107, 107, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        .btn-primary:hover::before {
+            left: 100%;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 12px 35px rgba(255, 107, 107, 0.4);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, var(--color-secondary) 0%, var(--color-purple) 100%);
+            color: white;
+            padding: 1.2rem 3rem;
+            border: none;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+            display: inline-block;
+            box-shadow: 0 8px 25px rgba(78, 205, 196, 0.3);
+        }
+
+        .btn-secondary:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 12px 35px rgba(78, 205, 196, 0.4);
+        }
+
+        /* Categories */
+        .categories {
+            max-width: 1400px;
+            margin: 6rem auto;
+            padding: 0 2rem;
+        }
+
+        .section-title {
+            font-family: Georgia, serif;
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 3rem;
+            text-align: center;
+            /* <CHANGE> Added gradient text */
+            background: linear-gradient(135deg, var(--color-dark) 0%, var(--color-primary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .category-card {
+            background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+            padding: 2.5rem 2rem;
+            border-radius: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            border: 2px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* <CHANGE> Added gradient border effect on hover */
+        .category-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            border-radius: 20px;
+            padding: 2px;
+            background: linear-gradient(135deg, var(--color-primary), var(--color-secondary), var(--color-accent));
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .category-card:hover::before {
+            opacity: 1;
+        }
+
+        .category-card:hover {
+            transform: translateY(-10px) scale(1.05);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .category-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            /* <CHANGE> Added animation */
+            display: inline-block;
+            transition: transform 0.3s;
+        }
+
+        .category-card:hover .category-icon {
+            transform: scale(1.2) rotate(5deg);
+        }
+
+        .category-card h3 {
+            font-size: 1.35rem;
+            margin-bottom: 0.5rem;
+            color: var(--color-dark);
+            font-weight: 700;
+        }
+
+        .category-card p {
+            color: var(--color-text-light);
+            font-size: 0.95rem;
+            font-weight: 600;
+        }
+
+        /* Featured Stories */
+        .featured {
+            max-width: 1400px;
+            margin: 8rem auto;
+            padding: 0 2rem;
+        }
+
+        .story-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 2.5rem;
+            margin-top: 3rem;
+        }
+
+        .story-card {
+            background-color: var(--color-card);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+            border: 2px solid transparent;
+        }
+
+        .story-card:hover {
+            transform: translateY(-12px) scale(1.02);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+            border-color: var(--color-primary);
+        }
+
+        .story-image {
+            width: 100%;
+            height: 280px;
+            /* <CHANGE> Enhanced with more vibrant gradients */
+            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 50%, var(--color-purple) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* <CHANGE> Added animated overlay effect */
+        .story-image::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            transform: rotate(45deg);
+            transition: all 0.5s;
+        }
+
+        .story-card:hover .story-image::after {
+            left: 100%;
+        }
+
+        .story-content {
+            padding: 2rem;
+        }
+
+        .story-category {
+            display: inline-block;
+            /* <CHANGE> Enhanced with gradient background */
+            background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+            color: white;
+            padding: 0.4rem 1rem;
+            border-radius: 25px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            box-shadow: 0 4px 15px rgba(255, 107, 107, 0.3);
+        }
+
+        .story-card h3 {
+            font-family: Georgia, serif;
+            font-size: 1.6rem;
+            margin-bottom: 1rem;
+            color: var(--color-dark);
+            font-weight: 700;
+            line-height: 1.3;
+        }
+
+        .story-card p {
+            color: var(--color-text-light);
+            margin-bottom: 1.5rem;
+            line-height: 1.7;
+        }
+
+        .story-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.95rem;
+            color: var(--color-text-light);
+            padding-top: 1rem;
+            border-top: 2px solid var(--color-background);
+        }
+
+        .story-author {
+            font-weight: 700;
+            color: var(--color-primary);
+        }
+
+        /* Stats Section */
+        .stats {
+            /* <CHANGE> Enhanced with vibrant gradient background */
+            background: linear-gradient(135deg, var(--color-dark) 0%, #2d3561 50%, var(--color-dark) 100%);
+            color: white;
+            padding: 6rem 2rem;
+            margin: 8rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* <CHANGE> Added animated background pattern */
+        .stats::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(255, 107, 107, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(78, 205, 196, 0.1) 0%, transparent 50%);
+            animation: backgroundShift 15s ease infinite;
+        }
+
+        .stats-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 4rem;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .stat-item {
+            transition: transform 0.3s;
+        }
+
+        .stat-item:hover {
+            transform: translateY(-10px);
+        }
+
+        .stat-item h3 {
+            font-size: 4rem;
+            font-weight: 900;
+            margin-bottom: 0.5rem;
+            /* <CHANGE> Added gradient text */
+            background: linear-gradient(135deg, var(--color-accent) 0%, var(--color-secondary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .stat-item p {
+            font-size: 1.2rem;
+            opacity: 0.95;
+            font-weight: 500;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            max-width: 1400px;
+            margin: 8rem auto;
+            padding: 0 2rem;
+            text-align: center;
+        }
+
+        .cta-box {
+            /* <CHANGE> Enhanced with gradient background and glassmorphism */
+            background: linear-gradient(135deg, rgba(255, 107, 107, 0.1) 0%, rgba(78, 205, 196, 0.1) 100%);
+            backdrop-filter: blur(10px);
+            padding: 5rem 3rem;
+            border-radius: 30px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            border: 2px solid rgba(255, 255, 255, 0.5);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-box::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.05), transparent);
+            animation: shine 3s infinite;
+        }
+
+        @keyframes shine {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .cta-box h2 {
+            font-family: Georgia, serif;
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            font-weight: 700;
+            /* <CHANGE> Added gradient text */
+            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            position: relative;
+            z-index: 1;
+        }
+
+        .cta-box p {
+            font-size: 1.2rem;
+            color: var(--color-text-light);
+            margin-bottom: 2.5rem;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.8;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, var(--color-dark) 0%, #16213e 100%);
+            color: white;
+            padding: 4rem 2rem 2rem;
+        }
+
+        .footer-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-section h4 {
+            font-size: 1.35rem;
+            margin-bottom: 1.5rem;
+            font-weight: 700;
+            /* <CHANGE> Added gradient text */
+            background: linear-gradient(135deg, var(--color-accent) 0%, var(--color-secondary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 0.75rem;
+        }
+
+        .footer-section a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: all 0.3s;
+            display: inline-block;
+        }
+
+        .footer-section a:hover {
+            color: var(--color-accent);
+            transform: translateX(5px);
+        }
+
+        .footer-bottom {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: center;
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 3rem;
+            }
+
+            .hero p {
+                font-size: 1.1rem;
+            }
+
+            .section-title {
+                font-size: 2.2rem;
+            }
+
+            .story-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .category-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .stat-item h3 {
+                font-size: 3rem;
+            }
+
+            .cta-box {
+                padding: 3rem 2rem;
+            }
+
+            .cta-box h2 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <a href="#" class="logo">Thư Viện Truyện</a>
+            <ul class="nav-links">
+                <li><a href="#featured">Nổi bật</a></li>
+                <li><a href="#categories">Thể loại</a></li>
+                <li><a href="#new">Mới nhất</a></li>
+                <li><a href="#authors">Tác giả</a></li>
+            </ul>
+            <a href="#" class="nav-cta">Đăng nhập</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1>Khám phá thế giới<br>văn chương bất tận</h1>
+        <p>Hàng ngàn câu chuyện đang chờ bạn khám phá. Đọc truyện mọi lúc, mọi nơi với trải nghiệm tuyệt vời nhất.</p>
+        <div class="hero-buttons">
+            <a href="#" class="btn-primary">Bắt đầu đọc</a>
+            <a href="#" class="btn-secondary">Khám phá thêm</a>
+        </div>
+    </section>
+
+    <!-- Categories -->
+    <section class="categories" id="categories">
+        <h2 class="section-title">Thể loại truyện</h2>
+        <div class="category-grid">
+            <div class="category-card">
+                <div class="category-icon">📚</div>
+                <h3>Tiểu thuyết</h3>
+                <p>2,450 truyện</p>
+            </div>
+            <div class="category-card">
+                <div class="category-icon">💝</div>
+                <h3>Lãng mạn</h3>
+                <p>1,823 truyện</p>
+            </div>
+            <div class="category-card">
+                <div class="category-icon">🔮</div>
+                <h3>Huyền huyễn</h3>
+                <p>1,567 truyện</p>
+            </div>
+            <div class="category-card">
+                <div class="category-icon">🎭</div>
+                <h3>Trinh thám</h3>
+                <p>892 truyện</p>
+            </div>
+            <div class="category-card">
+                <div class="category-icon">⚔️</div>
+                <h3>Kiếm hiệp</h3>
+                <p>1,234 truyện</p>
+            </div>
+            <div class="category-card">
+                <div class="category-icon">🌟</div>
+                <h3>Khoa học viễn tưởng</h3>
+                <p>678 truyện</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Stories -->
+    <section class="featured" id="featured">
+        <h2 class="section-title">Truyện nổi bật</h2>
+        <div class="story-grid">
+            <div class="story-card">
+                <img src="/placeholder.svg?height=280&width=320" alt="One Piece" style="width: 100%; height: 280px; object-fit: cover;">
+                <div class="story-content">
+                    <span class="story-category">Phiêu lưu</span>
+                    <h3>Vua Hải Tặc</h3>
+                    <p>Cuộc phiêu lưu vĩ đại của Luffy và băng Mũ Rơm trên hành trình tìm kiếm kho báu One Piece...</p>
+                    <div class="story-meta">
+                        <span class="story-author">Eiichiro Oda</span>
+                        <span>1000+ chương</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="story-card">
+                <img src="/placeholder.svg?height=280&width=320" alt="Naruto" style="width: 100%; height: 280px; object-fit: cover;">
+                <div class="story-content">
+                    <span class="story-category">Hành động</span>
+                    <h3>Naruto - Cửu Vĩ Hồ Ly</h3>
+                    <p>Hành trình trở thành Hokage của Naruto Uzumaki, ninja mang trong mình sức mạnh cửu vĩ...</p>
+                    <div class="story-meta">
+                        <span class="story-author">Masashi Kishimoto</span>
+                        <span>700 chương</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="story-card">
+                <img src="/placeholder.svg?height=280&width=320" alt="Attack on Titan" style="width: 100%; height: 280px; object-fit: cover;">
+                <div class="story-content">
+                    <span class="story-category">Kinh dị</span>
+                    <h3>Đại Chiến Titan</h3>
+                    <p>Cuộc chiến sinh tồn của nhân loại trước những người khổng lồ bí ẩn đầy đe dọa...</p>
+                    <div class="story-meta">
+                        <span class="story-author">Hajime Isayama</span>
+                        <span>139 chương</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="story-card">
+                <img src="/placeholder.svg?height=280&width=320" alt="Demon Slayer" style="width: 100%; height: 280px; object-fit: cover;">
+                <div class="story-content">
+                    <span class="story-category">Kiếm hiệp</span>
+                    <h3>Thanh Gươm Diệt Quỷ</h3>
+                    <p>Hành trình của Tanjiro trong việc tìm cách cứu em gái và tiêu diệt những con quỷ...</p>
+                    <div class="story-meta">
+                        <span class="story-author">Koyoharu Gotouge</span>
+                        <span>205 chương</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="story-card">
+                <img src="/placeholder.svg?height=280&width=320" alt="My Hero Academia" style="width: 100%; height: 280px; object-fit: cover;">
+                <div class="story-content">
+                    <span class="story-category">Siêu anh hùng</span>
+                    <h3>Học Viện Anh Hùng</h3>
+                    <p>Câu chuyện về Izuku Midoriya và hành trình trở thành anh hùng vĩ đại nhất...</p>
+                    <div class="story-meta">
+                        <span class="story-author">Kohei Horikoshi</span>
+                        <span>400+ chương</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="story-card">
+                <img src="/placeholder.svg?height=280&width=320" alt="Jujutsu Kaisen" style="width: 100%; height: 280px; object-fit: cover;">
+                <div class="story-content">
+                    <span class="story-category">Huyền bí</span>
+                    <h3>Chú Thuật Hồi Chiến</h3>
+                    <p>Thế giới của những phù thủy và lời nguyền, nơi Yuji chiến đấu để bảo vệ nhân loại...</p>
+                    <div class="story-meta">
+                        <span class="story-author">Gege Akutami</span>
+                        <span>250+ chương</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats -->
+    <section class="stats">
+        <div class="stats-container">
+            <div class="stat-item">
+                <h3>10,000+</h3>
+                <p>Truyện đa dạng</p>
+            </div>
+            <div class="stat-item">
+                <h3>500K+</h3>
+                <p>Độc giả hàng tháng</p>
+            </div>
+            <div class="stat-item">
+                <h3>2,000+</h3>
+                <p>Tác giả tài năng</p>
+            </div>
+            <div class="stat-item">
+                <h3>24/7</h3>
+                <p>Đọc mọi lúc mọi nơi</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="cta-box">
+            <h2>Bắt đầu hành trình đọc của bạn</h2>
+            <p>Tham gia cộng đồng độc giả đam mê văn chương. Khám phá hàng ngàn câu chuyện hấp dẫn và kết nối với những người yêu sách như bạn.</p>
+            <a href="#" class="btn-primary">Đăng ký miễn phí</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-section">
+                <h4>Về chúng tôi</h4>
+                <ul>
+                    <li><a href="#">Giới thiệu</a></li>
+                    <li><a href="#">Liên hệ</a></li>
+                    <li><a href="#">Tuyển dụng</a></li>
+                    <li><a href="#">Điều khoản</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Thể loại</h4>
+                <ul>
+                    <li><a href="#">Tiểu thuyết</a></li>
+                    <li><a href="#">Lãng mạn</a></li>
+                    <li><a href="#">Huyền huyễn</a></li>
+                    <li><a href="#">Trinh thám</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Hỗ trợ</h4>
+                <ul>
+                    <li><a href="#">Trung tâm trợ giúp</a></li>
+                    <li><a href="#">Hướng dẫn sử dụng</a></li>
+                    <li><a href="#">Báo lỗi</a></li>
+                    <li><a href="#">FAQ</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Kết nối</h4>
+                <ul>
+                    <li><a href="#">Facebook</a></li>
+                    <li><a href="#">Instagram</a></li>
+                    <li><a href="#">Twitter</a></li>
+                    <li><a href="#">YouTube</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 Thư Viện Truyện. Tất cả quyền được bảo lưu.</p>
+        </div>
+    </footer>
+</body>
+</html>
